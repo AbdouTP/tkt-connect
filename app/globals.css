@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Identité TKT                                                        */
+/* Prune : la marque. Abricot : la réponse, le côté humain.         */
+/* Menthe : appeler. Signal : uniquement l'urgence vitale.             */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-prune: #612577;
+  --color-prune-700: #4c1c5e;
+  --color-prune-900: #33123f;
+  --color-nuit: #1b1220;
+  --color-brume: #f7f3f6;
+  --color-lilas: #eedff1;
+  --color-lilas-50: #f8f0f9;
+  --color-abricot: #ffb088;
+  --color-abricot-300: #ffc9ab;
+  --color-menthe: #45dba2;
+  --color-signal: #c92a14;
+  --color-gris: #5f5664;
+  --color-trait: #e2d7e4;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-brume text-nuit antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+  ::selection {
+    background: var(--color-abricot);
+    color: var(--color-nuit);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-prune);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-abricot);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* Largeurs de la variable Archivo : la typo est la signature du site. */
+@utility font-wide {
+  font-stretch: 125%;
+}
+@utility font-semiwide {
+  font-stretch: 112%;
+}
+
+@utility display-1 {
+  font-stretch: 125%;
+  font-weight: 830;
+  line-height: 0.95;
+  letter-spacing: -0.028em;
+  font-size: clamp(2.35rem, 8.2vw, 5.6rem);
+}
+@utility display-2 {
+  font-stretch: 122%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.85rem, 5.2vw, 3.2rem);
+}
+@utility display-3 {
+  font-stretch: 115%;
+  font-weight: 760;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+}
+@utility phone-number {
+  font-stretch: 118%;
+  font-weight: 780;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+@utility container-tkt {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 2.5rem);
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 font-semibold transition-colors duration-150 select-none;
+    min-height: 3rem;
+    font-stretch: 108%;
+    line-height: 1.15;
+  }
+  .btn-sm {
+    min-height: 2.5rem;
+    @apply px-4 text-[0.95rem];
+  }
+  .btn-primary {
+    @apply bg-prune text-white hover:bg-prune-700;
+  }
+  .btn-light {
+    @apply bg-white text-nuit hover:bg-lilas;
+  }
+  .btn-ghost-light {
+    @apply text-white ring-2 ring-white/60 ring-inset hover:bg-white/10;
+  }
+  .btn-outline {
+    @apply bg-transparent text-nuit ring-2 ring-nuit/15 ring-inset hover:bg-white hover:ring-nuit/40;
+  }
+  .btn-warm {
+    @apply bg-abricot text-nuit hover:bg-abricot-300;
+  }
+  .btn-call {
+    @apply bg-menthe text-nuit hover:brightness-95;
+  }
+  .btn-urgent {
+    @apply bg-signal text-white hover:brightness-110;
+  }
+
+  .link {
+    @apply font-semibold text-prune underline decoration-2 underline-offset-[0.2em] decoration-prune/30 hover:decoration-prune;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Accueil : les messages qu'on reçoit. Le seul moment animé du site.  */
+/* ------------------------------------------------------------------ */
+.bubble {
+  animation: tkt-pop 0.5s var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 260ms + 250ms);
+}
+@keyframes tkt-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}

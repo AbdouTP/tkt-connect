@@ -1,0 +1,8 @@
+/* TEAM */
+Développement : AbdouTP
+Avec l’aide et le soutien d’AMS Grand Sud
+
+/* SITE */
+Nom : TKT — T’inquiète, on est là.
+Langue : français
+Technos : Next.js, React, TypeScript, Tailwind CSS, Lucide

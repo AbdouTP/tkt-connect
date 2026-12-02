@@ -1,0 +1,11 @@
+# Configuration Netlify : le site est 100 % statique (dossier out/).
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Les en-têtes de sécurité sont dans public/_headers.
+# La page 404 (out/404.html) est servie automatiquement par Netlify.
